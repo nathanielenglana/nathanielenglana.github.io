@@ -6,6 +6,9 @@
 <title>Content and design system | Nathaniel Englana</title>
 <meta name="description" content="A brand brief, a design system and two Claude Code commands that turn a topic into a finished social post.">
 <link rel="canonical" href="https://nathanielenglana.github.io/projects/design-system.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-78073NRQ32"></script>
@@ -23,41 +26,69 @@
     <nav>
       <a href="/#work">Work</a>
       <a href="/#experience">Experience</a>
+      <a href="/#tracking">Tracking</a>
       <a href="/#contact">Contact</a>
     </nav>
+    <a class="btn primary sm" href="/assets/Nathaniel-Englana-Resume.pdf" data-event="resume_download" data-label="header">Resume</a>
   </div>
 </header>
 
-<main class="wrap">
+<main>
   <section class="hero">
-    <p class="eyebrow">Personal project. 2026</p>
-    <h1>Content and design system</h1>
-    <p class="lead">NF.ai is a business project of mine: AI assistants that answer WhatsApp enquiries and take bookings for small businesses. I wanted its social posts to look like one brand without designing each one by hand, so I wrote the brand down as a brief, had Claude Design build a full design system from it, and set up a small content pipeline around it in Claude Code.</p>
-  </section>
-
-  <section>
-    <h2>What is in it</h2>
-    <div class="tiles">
-      <div class="tile"><b>8</b><span>token files</span></div>
-      <div class="tile"><b>22</b><span>components</span></div>
-      <div class="tile"><b>5</b><span>social post formats</span></div>
-      <div class="tile"><b>3</b><span>templates</span></div>
+    <div class="wrap split">
+      <div class="hero-copy">
+        <span class="mono">Personal project · 2026</span>
+        <h1>Content and design system</h1>
+        <p class="lead">NF.ai is a business project of mine: AI assistants that answer WhatsApp enquiries and take bookings for small businesses. I wanted its social posts to look like one brand without designing each one by hand, so I wrote the brand down as a brief, had Claude Design build a full design system from it, and set up a small content pipeline around it in Claude Code.</p>
+      </div>
+      <figure>
+        <img src="/assets/nf-ai-after-hours-post.png" alt="NF.ai social post on a dark navy canvas with a band of geometric shapes across the top. Headline: That 11pm booking request? Someone else answered it first." width="1080" height="1080">
+        <figcaption class="mono">A finished post from the system</figcaption>
+      </figure>
     </div>
-    <ul class="plain">
-      <li>Tokens for colour, type, spacing, shape and motion, with semantic names on top so a dark surface is one class.</li>
-      <li>Components for buttons, cards, forms, alerts, dialogs and tabs, each with a short prompt file that tells an AI tool how to use it.</li>
-      <li>Three brand components that carry the look. <code>ModularField</code> draws the geometric artwork on a grid, and <code>MonoLabel</code> and <code>StatBlock</code> keep the monospace font to numbers and timestamps.</li>
-      <li>Two UI kits: 1080px social posts in five formats, and the sections of a marketing website.</li>
-      <li>Templates for a landing page and two kinds of social post, ready to copy and edit.</li>
-    </ul>
-    <p>The system has two registers. The approachable one uses the lighter blues, few shapes and rounder corners, for first-touch posts. The technical one uses the dark blues, denser artwork and sharper corners, for case studies and how-it-works content. Both use the same shapes and the same rules.</p>
+  </section>
+
+  <section class="tint">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="mono">01 / What is in it</span>
+        <h2>Tokens, components, UI kits and templates</h2>
+      </div>
+      <div class="grid-4" style="margin-bottom:16px">
+        <div class="stat ink"><b>8</b><span>token files</span></div>
+        <div class="stat accent"><b>22</b><span>components</span></div>
+        <div class="stat" style="background:#fff"><b>5</b><span>social post formats</span></div>
+        <div class="stat" style="background:#fff"><b>3</b><span>templates</span></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Tokens</h3>
+          <p>Colour, type, spacing, shape and motion, with semantic names on top so a dark surface is one class.</p>
+        </div>
+        <div class="card">
+          <h3>Components</h3>
+          <p>Buttons, cards, forms, alerts, dialogs and tabs, each with a short prompt file that tells an AI tool how to use it.</p>
+        </div>
+        <div class="card">
+          <h3>Brand components</h3>
+          <p><code>ModularField</code> draws the geometric artwork on a grid. <code>MonoLabel</code> and <code>StatBlock</code> keep the monospace font to numbers and timestamps.</p>
+        </div>
+        <div class="card">
+          <h3>UI kits and templates</h3>
+          <p>1080px social posts in five formats and the sections of a marketing website, plus templates for a landing page and two kinds of post.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section>
-    <h2>The rules</h2>
-    <div class="split">
+    <div class="wrap split">
       <div>
-        <p>The brief is the governing document. It holds the positioning, the voice rules, the logo rules, colour, type, spacing, grid and a shape vocabulary, and the design system follows it wherever the two disagree.</p>
+        <div class="section-head">
+          <span class="mono">02 / The rules</span>
+          <h2>One brief governs everything</h2>
+          <p>It holds the positioning, the voice rules, the logo rules, colour, type, spacing, grid and a shape vocabulary. The design system follows it wherever the two disagree.</p>
+        </div>
         <div class="swatches" aria-label="NF.ai blue ramp">
           <div class="swatch"><i style="background:#0A0F2C"></i>900</div>
           <div class="swatch"><i style="background:#16215C"></i>800</div>
@@ -67,50 +98,94 @@
           <div class="swatch"><i style="background:#EEF2FF"></i>050</div>
           <div class="swatch"><i style="background:#FFFFFF"></i>white</div>
         </div>
-        <ul class="plain">
-          <li>Colour is a single blue ramp of seven steps. There is no second hue and no grey family.</li>
-          <li>The brief gives the WCAG contrast ratio for each text and background pairing in the ramp, and says which pairs are safe for body text, which only for large text, and which never.</li>
-          <li>Type is Geist on a modular scale, with one set of sizes for web and a larger set for a 1080px social canvas.</li>
-          <li>Spacing snaps to an 8px base unit.</li>
-          <li>Text always sits in a flat clear zone with no shape edges crossing it.</li>
-          <li>Every social post is checked at feed thumbnail size. If the headline stops reading at 110px, the post isn't finished.</li>
-        </ul>
       </div>
-      <figure>
-        <img src="/assets/nf-ai-post.png" alt="NF.ai social post: That 11pm booking request? Someone else answered it first." width="1080" height="1080" loading="lazy">
-        <figcaption>A post made by the pipeline, from a copy brief and the design system.</figcaption>
-      </figure>
+      <ul class="plain">
+        <li>Colour is a single blue ramp of seven steps. There is no second hue and no grey family.</li>
+        <li>The brief gives the WCAG contrast ratio for each text and background pairing in the ramp, and says which pairs are safe for body text, which only for large text, and which never.</li>
+        <li>Type is Geist on a modular scale, with one set of sizes for web and a larger set for a 1080px social canvas.</li>
+        <li>Spacing snaps to an 8px base unit.</li>
+        <li>Text always sits in a flat clear zone with no shape edges crossing it.</li>
+        <li>Every social post is checked at feed thumbnail size. If the headline stops reading at 110px, the post isn't finished.</li>
+        <li>There are two registers. The approachable one uses the lighter blues, few shapes and rounder corners. The technical one uses the dark blues, denser artwork and sharper corners.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="mono">03 / The pipeline</span>
+        <h2>From a topic to a finished post</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="mono">01</span>
+          <h3><code>/create-content</code></h3>
+          <p>Takes a topic and a post type and writes a copy brief: the key message, a headline with alternates, a subhead, the audience and the tone.</p>
+        </div>
+        <div class="card">
+          <span class="mono">02</span>
+          <h3><code>/create-creative</code></h3>
+          <p>Reads that brief and packages the copy with the platform and format only. It adds no visual or layout direction.</p>
+        </div>
+        <div class="card">
+          <span class="mono">03</span>
+          <h3>Design</h3>
+          <p>The packaged copy goes to Claude Design together with the design system, which decides the composition, the shapes and the colour.</p>
+        </div>
+      </div>
     </div>
   </section>
 
   <section>
-    <h2>The pipeline</h2>
-    <div class="block">
-      <h3>1. <code>/create-content</code></h3>
-      <p>Takes a topic and a post type and writes a copy brief: the key message, a headline with alternates, a subhead, the audience and the tone.</p>
-    </div>
-    <div class="block">
-      <h3>2. <code>/create-creative</code></h3>
-      <p>Reads that brief and packages the copy with the platform and format only. It adds no visual or layout direction.</p>
-    </div>
-    <div class="block">
-      <h3>3. Design</h3>
-      <p>The packaged copy goes to Claude Design together with the design system, which decides the composition, the shapes and the colour.</p>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="mono">04 / What I learned</span>
+        <h2>How the setup keeps AI designs accurate and consistent</h2>
+      </div>
+      <div class="prose">
+        <p>The AI works best from rules it can check. The brief gives it measurable ones: how far apart the text sizes must be, which colour pairs are allowed for text, where text may sit, how many shapes can dominate.</p>
+        <p>A hierarchy checklist runs before any piece is accepted. It asks where the eye lands first, what order it moves in, whether the size steps between tiers are large enough, and whether there is one emphasis zone.</p>
+        <p>The design system carries the visual decisions, so the copy step adds none. I tested this: the design system plus the copy and the format produced good output, and adding my own visual direction on top made the results worse.</p>
+        <h3 style="margin:32px 0 8px;color:#0A0F2C">What I'm exploring now</h3>
+        <p>I'm working on another business project that creates advertisements automatically with AI. The part I'm working on most is efficiency: getting the same quality from fewer tokens, so each ad costs less to produce.</p>
+      </div>
     </div>
   </section>
 
-  <section>
-    <h2>What I learned</h2>
-    <p>The first round of posts followed the brief and still came out wrong. The background artwork was as loud as the headline, and the shapes all carried the same weight. The brief had preferences in it but no hierarchy rules.</p>
-    <p>I rewrote it with a checklist to run before accepting any piece: where the eye lands first, what order it moves in, whether the size steps between tiers are large enough, and whether there is one emphasis zone. Each failure that had already happened once is listed by name.</p>
-    <p>I also tested how much direction to give. The design system plus the copy and the format produced good output. When I added my own visual direction on top, the results got worse, so the creative step now leaves it out on purpose.</p>
-    <a class="back" href="/#work">Back to all work</a>
+  <section class="tint">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="mono">05 / In use</span>
+        <h2>This portfolio is built with the same system</h2>
+        <p>I used the site you're reading as a second test of the design system, on a surface it wasn't first made for.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <h3>Colour</h3>
+          <p>The seven-step blue ramp, with ink at reduced opacity where a grey would normally go.</p>
+        </div>
+        <div class="card">
+          <h3>Type</h3>
+          <p>Geist for headings and text, Geist Mono for labels, dates and numbers.</p>
+        </div>
+        <div class="card">
+          <h3>Spacing</h3>
+          <p>Every gap and padding comes from the 8px scale.</p>
+        </div>
+        <div class="card">
+          <h3>Registers</h3>
+          <p>Light sections use the approachable register, and dark sections with sharper cards use the technical one.</p>
+        </div>
+      </div>
+      <a class="back" href="/#work">Back to all work</a>
+    </div>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <span>Vincentius Nathaniel Englana, 2026</span>
+    <span class="mono">Vincentius Nathaniel Englana · 2026</span>
     <span><a href="mailto:nathanielenglana@gmail.com" data-event="contact_click" data-label="email footer">Email</a><a href="https://www.linkedin.com/in/nathaniel-englana-5242931b9" target="_blank" rel="noopener" data-event="contact_click" data-label="linkedin footer">LinkedIn</a></span>
   </div>
 </footer>
