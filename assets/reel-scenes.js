@@ -37,6 +37,12 @@ window.reelScene = function (slide, shots, startD, startM) {
       if (m) tl.to(camM, Object.assign({ duration: dur, ease: ease }, shots[m]), at);
     },
     hide: function (els) { g.set(els, { autoAlpha: 0 }); },
+    // original text, saved on first read so a rebuild (after fonts load)
+    // doesn't pick up the cleared, half-typed version
+    text: function (el) {
+      if (el.dataset.text == null) el.dataset.text = el.textContent;
+      return el.dataset.text;
+    },
     // fade + rise in
     rise: function (el, at, dur) {
       tl.fromTo(el, { autoAlpha: 0, y: reduced ? 0 : 12 }, { autoAlpha: 1, y: 0, duration: dur || .5, ease: 'power3.out', immediateRender: false }, at);
@@ -49,7 +55,7 @@ window.reelScene = function (slide, shots, startD, startM) {
     type: function (el, text, at, dur) {
       var p = { n: 0 };
       tl.to(p, {
-        n: text.length, duration: reduced ? 0 : dur, ease: 'none',
+        n: text.length, duration: reduced ? .01 : dur, ease: 'none',
         onUpdate: function () { el.textContent = text.slice(0, Math.round(p.n)); }
       }, at);
     },
@@ -96,7 +102,7 @@ window.reelTimelines.agent = function (slide) {
       link = $('.a-link'), cursor = $('.a-cursor'), load = $('.a-load'), url = $('.a-url'),
       home = $('.a-home'), site = $('.a-site'), hl = $('.unit.hl');
   var replyText = reply.getAttribute('data-text');
-  var qText = q.textContent;
+  var qText = S.text(q);
 
   S.hide([q, dots, reply, link, cursor, site]);
   g.set(load, { scaleX: 0, autoAlpha: 1 });
@@ -162,7 +168,7 @@ window.reelTimelines.research = function (slide) {
       qlines = $$('.r-qline'), scans = $$('.r-scan'), pages = $$('.r-page'),
       srcChips = $$('.r-srcchip'), vChips = $$('.r-vchip');
   var notes = S.$('.r-notes'), lock = S.$('.r-lock'), summary = S.$('.r-summary'), me = S.$('.r-me');
-  var qTexts = quotes.map(function (q) { return q.textContent; });
+  var qTexts = quotes.map(S.text);
 
   S.hide([].concat(claims, slots, checks, verdicts, srcChips, vChips, [notes, lock, summary, me]));
   quotes.forEach(function (q) { q.textContent = ''; });
@@ -230,8 +236,8 @@ window.reelTimelines.content = function (slide) {
   var bVals = $$('.c-brief .c-v'), pRows = $$('.c-pack .field-row');
   var img = $('.c-img'), checks = $$('.c-check'), mini = $('.c-mini');
   var chips = $$('.c-chip'), copyRow = $('.c-copyrow'), frame = $('.c-frame');
-  var cmd1Text = cmd1.textContent, cmd2Text = cmd2.textContent;
-  var bTexts = bVals.map(function (v) { return v.textContent; });
+  var cmd1Text = S.text(cmd1), cmd2Text = S.text(cmd2);
+  var bTexts = bVals.map(S.text);
 
   S.hide([brief, pack, checks, chips, [mini], pRows].reduce(function (a, b) { return a.concat(b); }, []));
   g.set([cmd1, cmd2], { textContent: '' });
