@@ -222,24 +222,24 @@ window.reelTimelines.research = function (slide) {
 window.reelTimelines.content = function (slide) {
   if (!window.gsap) return null;
   var S = window.reelScene(slide, {
-    all:   { x: -24, y: -16, w: 1088, h: 492 },
+    all:   { x: -24, y: -20, w: 958, h: 410 },
     brief: { x: -10, y: 0, w: 640, h: 340 },
     pack:  { x: 330, y: 0, w: 640, h: 340 },
-    post:  { x: 650, y: 0, w: 400, h: 440 },
+    post:  { x: 590, y: 0, w: 400, h: 400 },
     mB:    { x: -12, y: 0, w: 354, h: 360 },
     mP:    { x: 338, y: 0, w: 314, h: 360 },
-    mPost: { x: 656, y: 0, w: 396, h: 440 }
+    mPost: { x: 610, y: 0, w: 360, h: 400 }
   }, 'brief', 'mB');
   var $ = S.$, $$ = S.$$, tl = S.tl, g = S.g;
 
   var cmd1 = $('.c-cmd1'), cmd2 = $('.c-cmd2'), brief = $('.c-brief'), pack = $('.c-pack');
   var bVals = $$('.c-brief .c-v'), pRows = $$('.c-pack .field-row');
-  var img = $('.c-img'), checks = $$('.c-check'), mini = $('.c-mini');
+  var img = $('.c-img'), checks = $$('.c-check');
   var chips = $$('.c-chip'), copyRow = $('.c-copyrow'), frame = $('.c-frame');
   var cmd1Text = S.text(cmd1), cmd2Text = S.text(cmd2);
   var bTexts = bVals.map(S.text);
 
-  S.hide([brief, pack, checks, chips, [mini], pRows].reduce(function (a, b) { return a.concat(b); }, []));
+  S.hide([brief, pack, checks, chips, pRows].reduce(function (a, b) { return a.concat(b); }, []));
   g.set([cmd1, cmd2], { textContent: '' });
   bVals.forEach(function (v) { v.textContent = ''; });
   g.set(img, { clipPath: 'inset(0% 0% 100% 0%)' });
@@ -264,7 +264,6 @@ window.reelTimelines.content = function (slide) {
   tl.to(img, { clipPath: 'inset(0% 0% 0% 0%)', duration: .5, ease: 'power3.out' }, 9.4);
   // the checks, ending with the thumbnail test
   checks.forEach(function (c, i) { S.rise(c, 10.0 + i * .45, .35); });
-  S.pop(mini, 11.1);
   S.cam('all', 12.9, .9, 'mPost');
   return S.done();
 };

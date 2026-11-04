@@ -237,10 +237,5 @@
 .c-stage { display: flex; flex-direction: column; gap: 14px; }
 .c-frame { position: relative; width: 240px; height: 240px; transform-origin: left top; }
 .c-img { width: 240px; height: 240px; border-radius: 8px; outline: 1px solid var(--paper-16); outline-offset: -1px; }
-.c-thumb { position: absolute; left: 0; top: calc(100% + 6px); white-space: nowrap; font-family: var(--mono); font-size: 18px; text-transform: uppercase; color: var(--blue-200); }
 .c-chip { position: absolute; left: 0; top: 0; z-index: 5; box-shadow: 0 6px 16px rgba(10,15,44,.35); }
-.c-bottom { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; width: 370px; }
-.c-mini { display: flex; flex-direction: column; gap: 4px; flex: none; }
-.c-mini img { width: 110px; height: 110px; border-radius: 4px; outline: 1px solid var(--paper-16); outline-offset: -1px; }
-.c-mini span { font-family: var(--mono); font-size: 10px; text-transform: uppercase; color: var(--paper-70); }
 .c-stage { gap: 12px; }
