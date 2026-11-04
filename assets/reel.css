@@ -235,7 +235,7 @@
 .c-term { display: flex; gap: 8px; padding: 10px 12px; border-radius: 8px; background: var(--blue-800); border: 1px solid var(--paper-08); font-family: var(--mono); font-size: 12px; color: var(--blue-200); min-height: 38px; }
 .c-prompt { color: var(--blue-400); }
 .c-stage { display: flex; flex-direction: column; gap: 14px; }
-.c-frame { position: relative; width: 240px; height: 240px; transform-origin: left top; }
+.c-frame { position: relative; width: 240px; height: 240px; transform-origin: left top; border-radius: 8px; outline: 1px dashed var(--paper-16); outline-offset: -1px; }
 .c-img { width: 240px; height: 240px; border-radius: 8px; outline: 1px solid var(--paper-16); outline-offset: -1px; }
 .c-chip { position: absolute; left: 0; top: 0; z-index: 5; box-shadow: 0 6px 16px rgba(10,15,44,.35); }
 .c-stage { gap: 12px; }

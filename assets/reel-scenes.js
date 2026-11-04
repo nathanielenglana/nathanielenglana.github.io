@@ -64,9 +64,10 @@ window.reelScene = function (slide, shots, startD, startM) {
       tl.to(el, { keyframes: [{ backgroundColor: color, duration: .05 }, { backgroundColor: back || color.replace(/[\d.]+\)$/, '0)'), duration: .9, ease: 'power1.out' }] }, at);
     },
     // fly a chip from one element to another along an arc
-    fly: function (chip, fromEl, toEl, at, dur, lift) {
+    fly: function (chip, fromEl, toEl, at, dur, lift, off) {
       if (reduced) return;
       var a = S.pos(fromEl), b = S.pos(toEl);
+      if (off) { b.x += off.x; b.y += off.y; }
       dur = dur || .75;
       tl.set(chip, { x: a.x, y: a.y, autoAlpha: 1, scale: 1 }, at);
       tl.to(chip, { x: b.x, duration: dur, ease: 'power2.inOut' }, at);
@@ -225,6 +226,7 @@ window.reelTimelines.content = function (slide) {
     all:   { x: -24, y: -20, w: 958, h: 410 },
     brief: { x: -10, y: 0, w: 640, h: 340 },
     pack:  { x: 330, y: 0, w: 640, h: 340 },
+    postT: { x: 640, y: 14, w: 300, h: 290 },
     post:  { x: 590, y: 0, w: 400, h: 400 },
     mB:    { x: -12, y: 0, w: 354, h: 360 },
     mP:    { x: 338, y: 0, w: 314, h: 360 },
@@ -249,21 +251,32 @@ window.reelTimelines.content = function (slide) {
   S.rise(brief, 1.9);
   bVals.forEach(function (v, i) { S.type(v, bTexts[i], 2.1 + i * .55, .5); });
 
-  // step 2: the brief is packaged with platform and format only
-  S.cam('pack', 4.4, 1.0, 'mP');
-  S.type(cmd2, cmd2Text, 4.8, .7);
-  S.rise(pack, 5.5);
-  pRows.forEach(function (r, i) { S.rise(r, 5.7 + i * .25, .4); });
+  var cols = $$('.w-col'), dimEase = 'power2.inOut';
 
-  // step 3: the copy flies to the design system and the post builds up
-  S.cam('post', 7.0, 1.0, 'mPost');
-  S.fly(chips[0], copyRow, frame, 7.2, .8, 50);
-  S.fly(chips[1], copyRow, frame, 7.35, .8, 30);
-  tl.to(img, { clipPath: 'inset(0% 0% 76% 0%)', duration: .6, ease: 'power3.out' }, 8.1);
-  tl.to(img, { clipPath: 'inset(0% 0% 22% 0%)', duration: .6, ease: 'power3.out' }, 8.8);
-  tl.to(img, { clipPath: 'inset(0% 0% 0% 0%)', duration: .5, ease: 'power3.out' }, 9.4);
-  // the checks, ending with the thumbnail test
-  checks.forEach(function (c, i) { S.rise(c, 10.0 + i * .45, .35); });
-  S.cam('all', 12.9, .9, 'mPost');
+  // step 2: the brief is packaged with platform and format only
+  S.cam('pack', 4.4, 1.1, 'mP');
+  tl.to(cols[0], { opacity: .3, duration: .8, ease: dimEase }, 4.6);
+  S.type(cmd2, cmd2Text, 4.9, .7);
+  S.rise(pack, 5.6);
+  pRows.forEach(function (r, i) { S.rise(r, 5.8 + i * .25, .4); });
+
+  // step 3: push in on the empty frame; the copy lands in it and the post builds up
+  S.cam('postT', 7.1, 1.2, 'mPost');
+  tl.to(cols[1], { opacity: .3, duration: .8, ease: dimEase }, 7.5);
+  var fw = frame.offsetWidth, fh = frame.offsetHeight;
+  chips.forEach(function (c, i) {
+    S.fly(c, copyRow, frame, 7.4 + i * .15, .9, 40,
+      { x: fw / 2 - c.offsetWidth / 2, y: fh / 2 - c.offsetHeight / 2 + (i ? 14 : -14) });
+  });
+  tl.to(img, { clipPath: 'inset(0% 0% 76% 0%)', duration: .6, ease: 'power3.out' }, 8.4);
+  tl.to(img, { clipPath: 'inset(0% 0% 22% 0%)', duration: .6, ease: 'power3.out' }, 9.0);
+  tl.to(img, { clipPath: 'inset(0% 0% 0% 0%)', duration: .5, ease: 'power3.out' }, 9.6);
+  // ease back just enough to fit the checks
+  S.cam('post', 10.1, 1.0);
+  checks.forEach(function (c, i) { S.rise(c, 10.6 + i * .4, .35); });
+
+  // calm pull back to the whole flow, columns brighten as it goes
+  S.cam('all', 12.4, 1.5, 'mPost');
+  tl.to(cols.slice(0, 2), { opacity: 1, duration: 1.2, ease: dimEase }, 12.6);
   return S.done();
 };
