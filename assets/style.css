@@ -208,3 +208,13 @@ figcaption { margin-top: var(--sp-md); }
 @media (prefers-reduced-motion: reduce) {
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* Home hero: a sentence-length headline and one proof number */
+h1.statement { font-size: 44px; line-height: 1.15; }
+.proof { display: flex; align-items: center; gap: var(--sp-md); padding: var(--sp-md) var(--sp-lg); border-left: 2px solid var(--blue-500); background: var(--blue-050); border-radius: 0 8px 8px 0; }
+.proof b { font-family: var(--mono); font-size: 32px; font-weight: 500; letter-spacing: -.02em; line-height: 1; }
+.proof span { font-size: 14px; color: var(--ink-70); max-width: 260px; }
+.dark .section-head p { color: var(--paper-70); }
+@media (max-width: 1024px) { h1.statement { font-size: 38px; } }
+@media (max-width: 768px) { h1.statement { font-size: 30px; } }
+@media (max-width: 768px) { .hero .field { display: none; } }
