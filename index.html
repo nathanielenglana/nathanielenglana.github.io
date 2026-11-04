@@ -106,43 +106,50 @@
       <div class="reel">
         <div class="reel-stage" title="Click to open this project">
 
-          <!-- 1. Agentplace agent -->
-          <div class="slide" data-duration="9000" data-href="https://nohklyhfts0b.run.agentplace.io" data-external>
-            <span class="demo-tag">Demo</span>
-            <div class="scene c2">
-              <div class="col">
+          <!-- 1. Agentplace agent (GSAP timeline "agent" in reel-scenes.js) -->
+          <div class="slide slide-world" data-duration="12500" data-href="https://nohklyhfts0b.run.agentplace.io" data-external data-timeline="agent">
+            <div class="world">
+              <div class="w-col" style="left:0;width:420px">
                 <div class="col-label"><span>Customer chat</span></div>
-                <div class="pane grow">
-                  <div class="chat">
-                    <div class="chat-head"><i></i><div>Storage assistant<small>Self-storage business · demo</small></div></div>
-                    <div class="bubble user" data-at="400">I'm moving out of a 2-bedroom apartment. What size unit do I need?</div>
-                    <div class="bubble bot typing" data-at="1400" data-off="2600"><b></b><b></b><b></b></div>
-                    <div class="bubble bot" data-at="2600">Most 2-bedroom homes fit in a 10×15 unit. Here's the page for those units:</div>
-                    <div class="linkcard press" data-at="3400">
-                      <div>10×15 units<small>Sizes, prices and availability</small></div><span class="arrow">→</span>
-                      <svg class="cursor" data-at="4400" viewBox="0 0 18 18"><path d="M2 1l13 7-6 1.5L6.5 16z" fill="#fff" stroke="#0A0F2C" stroke-width="1.2"/></svg>
+                <div class="pane a-chat">
+                  <div class="chat-head"><i></i><div>Storage assistant<small>Self-storage business · demo</small></div></div>
+                  <div class="a-msgs">
+                    <div class="bubble user a-q">I'm moving out of a 2-bedroom apartment. What size unit do I need?</div>
+                    <div class="a-replywrap">
+                      <div class="bubble bot typing a-dots"><b></b><b></b><b></b></div>
+                      <div class="bubble bot a-reply" data-text="Most 2-bedroom homes fit in a 10×15 unit. Here's the page for those units:">Most 2-bedroom homes fit in a 10×15 unit. Here's the page for those units:</div>
                     </div>
+                    <div class="linkcard a-link"><div>10×15 units<small>Sizes, prices and availability</small></div><span class="arrow">→</span></div>
                   </div>
+                  <div class="a-input"><span class="a-field"></span><span class="a-send">↑</span></div>
                 </div>
               </div>
-              <div class="col">
+              <div class="w-col" style="left:460px;width:580px">
                 <div class="col-label"><span>The business's website</span></div>
-                <div class="pane browser grow" data-at="5000">
-                  <div class="browser-bar"><i></i><i></i><i></i><span>/units/10x15</span></div>
-                  <div class="site">
+                <div class="pane browser a-browser">
+                  <div class="browser-bar"><i></i><i></i><i></i><span class="a-url">/</span></div>
+                  <i class="a-load"></i>
+                  <div class="a-home">
+                    <h4>Self storage near you</h4>
+                    <i></i><i style="width:70%"></i><i style="width:85%"></i>
+                    <div class="a-tiles"><b></b><b></b><b></b></div>
+                  </div>
+                  <div class="site a-site">
                     <h4>10×15 storage units</h4>
                     <p>Fits the contents of a 2-bedroom home.</p>
-                    <div class="unit sm-hide"><span class="box"></span><div><b>10×10</b><br><small>1-bedroom home</small></div><span class="btnx">View</span></div>
-                    <div class="unit hl" data-at="6000"><span class="box"></span><div><b>10×15</b><br><small>2-bedroom home</small></div><span class="btnx">Reserve</span></div>
+                    <div class="unit"><span class="box"></span><div><b>10×10</b><br><small>1-bedroom home</small></div><span class="btnx">View</span></div>
+                    <div class="unit hl"><span class="box"></span><div><b>10×15</b><br><small>2-bedroom home</small></div><span class="btnx">Reserve</span></div>
                     <div class="unit"><span class="box"></span><div><b>10×20</b><br><small>3-bedroom home</small></div><span class="btnx">View</span></div>
                   </div>
                 </div>
               </div>
+              <svg class="a-cursor" viewBox="0 0 18 18" width="22" height="22"><path d="M2 1l13 7-6 1.5L6.5 16z" fill="#fff" stroke="#0A0F2C" stroke-width="1.2"/></svg>
             </div>
+            <span class="demo-tag">Demo</span>
             <span class="paused-note">Paused</span>
           </div>
 
-          <!-- 2. Sentiment workflow (GSAP timeline in reel-sentiment.js) -->
+<!-- 2. Sentiment workflow (GSAP timeline in reel-sentiment.js) -->
           <div class="slide slide-world" data-duration="14500" data-href="/projects/sentiment-workflow.html" data-timeline="sentiment">
             <div class="world">
               <div class="w-col" style="left:0;width:380px">
@@ -187,66 +194,81 @@
             <span class="paused-note">Paused</span>
           </div>
 
-          <!-- 3. Source-checked research -->
-          <div class="slide" data-duration="10000" data-href="/projects/source-checked-research.html">
-            <div class="scene c2">
-              <div class="col">
+          <!-- 3. Source-checked research (GSAP timeline "research" in reel-scenes.js) -->
+          <div class="slide slide-world" data-duration="15000" data-href="/projects/source-checked-research.html" data-timeline="research">
+            <div class="world">
+              <div class="w-col" style="left:0;width:440px">
                 <div class="col-label"><span>Agent 1 · research</span></div>
-                <div class="pane claim" data-at="300"><q>"Most shoppers read reviews before they buy."</q><div class="src"><span>source 1 · survey report</span><span class="tag ok" data-at="3000">Supported</span></div></div>
-                <div class="pane claim" data-at="800"><q>"Short videos get more saves than photos."</q><div class="src"><span>source 2 · platform blog</span><span class="tag ok" data-at="4800">Supported</span></div></div>
-                <div class="pane claim" data-at="1300"><q>"Engagement doubled after the update."</q><div class="src"><span>source 3 · news article</span><span class="tag no" data-at="6600" style="border:1px solid #0A0F2C">Not on page</span></div></div>
+                <div class="pane claim r-claim"><q class="r-q">"Most shoppers read reviews before they buy."</q><div class="src"><span class="r-src">source 1 · survey report</span><span class="tag ok r-slot">Supported</span></div></div>
+                <div class="pane claim r-claim"><q class="r-q">"Short videos get more saves than photos."</q><div class="src"><span class="r-src">source 2 · platform blog</span><span class="tag ok r-slot">Supported</span></div></div>
+                <div class="pane claim r-claim"><q class="r-q">"Engagement doubled after the update."</q><div class="src"><span class="r-src">source 3 · news article</span><span class="tag no r-slot">Not on page</span></div></div>
+                <div class="pane dim r-notes"><span class="r-lock">Hidden from agent 2</span>Agent 1's notes on why each source fits<i></i><i style="width:75%"></i></div>
               </div>
-              <div class="col">
-                <div class="col-label"><span>Agent 2 · checker</span><span class="blind">can't see agent 1's notes</span></div>
-                <div class="pane dim check" data-at="1900">
-                  <div class="verdict"><span>Opens source 1</span><span class="tag ok pop" data-at="3000">Quote found</span></div>
-                  <div class="page"><i></i><i class="q" data-at="2800"></i><i style="width:70%"></i><span class="scan" data-at="2000"></span></div>
+              <div class="w-col" style="left:480px;width:540px">
+                <div class="col-label"><span>Agent 2 · checker</span><span>can't see agent 1's notes</span></div>
+                <div class="pane dim r-check">
+                  <div class="verdict r-head"><span>Opens source 1</span><span class="tag ok r-verdict">Quote found</span></div>
+                  <div class="page r-page"><i></i><i class="r-qline"></i><i style="width:70%"></i><span class="r-scan"></span></div>
                 </div>
-                <div class="pane dim check" data-at="3600">
-                  <div class="verdict"><span>Opens source 2</span><span class="tag ok pop" data-at="4800">Quote found</span></div>
-                  <div class="page"><i style="width:80%"></i><i></i><i class="q" data-at="4600"></i><span class="scan" data-at="3700"></span></div>
+                <div class="pane dim r-check">
+                  <div class="verdict r-head"><span>Opens source 2</span><span class="tag ok r-verdict">Quote found</span></div>
+                  <div class="page r-page"><i style="width:80%"></i><i></i><i class="r-qline"></i><span class="r-scan"></span></div>
                 </div>
-                <div class="pane dim check" data-at="5400">
-                  <div class="verdict"><span>Opens source 3</span><span class="tag no pop" data-at="6600">Not found</span></div>
-                  <div class="page"><i></i><i style="width:60%"></i><i></i><span class="scan" data-at="5500"></span></div>
+                <div class="pane dim r-check">
+                  <div class="verdict r-head"><span>Opens source 3</span><span class="tag no r-verdict">Not found</span></div>
+                  <div class="page r-page"><i></i><i style="width:60%"></i><i class="r-qline"></i><span class="r-scan"></span></div>
                 </div>
-                <div class="summary" data-at="7400">2 of 3 claims supported. The third comes to me to check.</div>
+                <div class="summary r-summary">2 of 3 claims supported. <span class="r-me">The third comes to me to check.</span></div>
               </div>
+              <span class="tag r-chip r-srcchip">source 1</span>
+              <span class="tag r-chip r-srcchip">source 2</span>
+              <span class="tag r-chip r-srcchip">source 3</span>
+              <span class="tag ok r-chip r-vchip">Supported</span>
+              <span class="tag ok r-chip r-vchip">Supported</span>
+              <span class="tag no r-chip r-vchip">Not on page</span>
             </div>
             <span class="paused-note">Paused</span>
           </div>
 
-          <!-- 4. Content and design system -->
-          <div class="slide" data-duration="9500" data-href="/projects/design-system.html">
-            <div class="scene c3">
-              <div class="col">
+<!-- 4. Content and design system (GSAP timeline "content" in reel-scenes.js) -->
+          <div class="slide slide-world" data-duration="14500" data-href="/projects/design-system.html" data-timeline="content">
+            <div class="world">
+              <div class="w-col" style="left:0;width:330px">
                 <div class="col-label"><span>Step 1 · copy brief</span></div>
-                <div class="cmd" data-at="200">/create-content "missed bookings after hours"</div>
-                <div class="pane" data-at="900">
-                  <div class="field-row"><span>Message</span><span>Late messages go to whoever answers first</span></div>
-                  <div class="field-row" data-at="1500"><span>Headline</span><span>That 11pm booking request? Someone else answered it first.</span></div>
-                  <div class="field-row" data-at="2100"><span>Subhead</span><span>AI-powered WhatsApp assistants for small businesses.</span></div>
-                  <div class="field-row" data-at="2700"><span>Audience</span><span>Small business owners</span></div>
+                <div class="c-term"><span class="c-prompt">›</span><span class="c-cmd1">/create-content "missed bookings after hours"</span></div>
+                <div class="pane c-brief">
+                  <div class="field-row"><span>Message</span><span class="c-v">Late messages go to whoever answers first</span></div>
+                  <div class="field-row"><span>Headline</span><span class="c-v">That 11pm booking request? Someone else answered it first.</span></div>
+                  <div class="field-row"><span>Subhead</span><span class="c-v">AI-powered WhatsApp assistants for small businesses.</span></div>
+                  <div class="field-row"><span>Audience</span><span class="c-v">Small business owners</span></div>
                 </div>
               </div>
-              <div class="col mid side">
+              <div class="w-col" style="left:350px;width:290px">
                 <div class="col-label"><span>Step 2 · package</span></div>
-                <div class="cmd" data-at="3300">/create-creative</div>
-                <div class="pane" data-at="3900">
+                <div class="c-term"><span class="c-prompt">›</span><span class="c-cmd2">/create-creative</span></div>
+                <div class="pane c-pack">
+                  <div class="field-row c-copyrow"><span>Copy</span><span>Headline + subhead</span></div>
                   <div class="field-row"><span>Platform</span><span>Instagram</span></div>
                   <div class="field-row"><span>Format</span><span>1080 × 1080 post</span></div>
                   <div class="field-row"><span>Visuals</span><span>None. The design system decides.</span></div>
                 </div>
               </div>
-              <div class="col">
+              <div class="w-col" style="left:670px;width:370px">
                 <div class="col-label"><span>Step 3 · design system</span></div>
-                <img class="post-img pop" data-at="5000" src="/assets/nf-ai-after-hours-post.png" alt="Finished social post: That 11pm booking request? Someone else answered it first.">
-                <div class="checks">
-                  <div data-at="6200">Colours from one blue ramp</div>
-                  <div data-at="6700">Text sits in a clear zone</div>
-                  <div data-at="7200">Headline reads at 110px</div>
+                <div class="c-stage">
+                  <div class="c-frame"><img class="c-img" src="/assets/nf-ai-after-hours-post.png" alt="Finished social post: That 11pm booking request? Someone else answered it first."></div>
+                  <div class="c-bottom">
+                    <div class="checks c-checks">
+                      <div class="c-check">Colours from one blue ramp</div>
+                      <div class="c-check">Text sits in a clear zone</div>
+                      <div class="c-check">Headline reads at 110px</div>
+                    </div>
+                    <div class="c-mini"><img src="/assets/nf-ai-after-hours-post.png" alt=""><span>at 110px</span></div>
+                  </div>
                 </div>
               </div>
+              <span class="tag pos c-chip">Headline</span>
+              <span class="tag neu c-chip">Subhead</span>
             </div>
             <span class="paused-note">Paused</span>
           </div>
@@ -386,6 +408,7 @@
 <script src="/assets/site.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="/assets/reel-sentiment.js"></script>
+<script src="/assets/reel-scenes.js"></script>
 <script src="/assets/reel.js"></script>
 </body>
 </html>

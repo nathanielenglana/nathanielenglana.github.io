@@ -197,3 +197,50 @@
 .s-sel { position: absolute; top: 2px; bottom: 2px; left: 2px; border-radius: 6px; background: var(--white); box-shadow: 0 1px 2px rgba(10,15,44,.12); }
 .legend > div { border-radius: 6px; padding: 2px 6px; margin: 0 -6px; }
 .slide.leaving .world { opacity: 0; transition: opacity 400ms var(--ease); }
+
+/* 1. agent (world version) */
+.a-chat { height: 390px; display: flex; flex-direction: column; }
+.a-msgs { flex: 1; display: flex; flex-direction: column; gap: 10px; padding-top: 12px; }
+.a-replywrap { position: relative; min-height: 56px; }
+.a-replywrap .a-dots { position: absolute; left: 0; top: 0; }
+.a-reply { min-height: 38px; }
+.a-input { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 8px 8px 8px 12px; border: 1px solid var(--ink-14); border-radius: 999px; min-height: 40px; }
+.a-field { flex: 1; min-height: 18px; color: var(--blue-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.a-send { width: 26px; height: 26px; border-radius: 50%; background: var(--blue-500); color: var(--white); display: grid; place-items: center; font-size: 13px; font-weight: 600; flex: none; }
+.a-browser { position: relative; height: 390px; }
+.a-load { position: absolute; left: 0; right: 0; top: 37px; height: 2px; background: var(--blue-500); transform-origin: left; }
+.a-home { position: absolute; left: 0; right: 0; top: 38px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.a-home h4 { margin: 0 0 4px; font-size: 18px; }
+.a-home > i { display: block; height: 8px; border-radius: 4px; background: var(--ink-08); }
+.a-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+.a-tiles b { height: 90px; border-radius: 8px; background: var(--blue-050); }
+.a-cursor { position: absolute; left: 0; top: 0; z-index: 6; filter: drop-shadow(0 2px 3px rgba(10,15,44,.4)); }
+.slide-world .unit { transform-origin: center; }
+
+/* 3. research (world version) */
+.r-q { display: block; min-height: 19px; }
+.r-notes { position: relative; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--paper-70); }
+.r-notes > i { display: block; height: 6px; border-radius: 3px; background: var(--paper-16); }
+.r-lock { position: absolute; right: 10px; top: 10px; font-family: var(--mono); font-size: 10px; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: var(--white); color: var(--blue-900); }
+.r-page { transform-origin: center; }
+.r-scan { position: absolute; left: 0; right: 0; top: 0; height: 30%; background: linear-gradient(rgba(54,82,227,0), rgba(54,82,227,.35)); }
+.r-qline { background: var(--ink-14); }
+.r-chip { position: absolute; left: 0; top: 0; z-index: 5; box-shadow: 0 6px 16px rgba(10,15,44,.35); }
+.r-srcchip { background: var(--blue-200); color: var(--blue-900); }
+.r-me { display: inline-block; }
+.slide-world .claim .src .tag { opacity: 1; }
+.slide-world .r-slot.no { border: 1px solid var(--blue-900); }
+
+/* 4. content (world version) */
+.c-term { display: flex; gap: 8px; padding: 10px 12px; border-radius: 8px; background: var(--blue-800); border: 1px solid var(--paper-08); font-family: var(--mono); font-size: 12px; color: var(--blue-200); min-height: 38px; }
+.c-prompt { color: var(--blue-400); }
+.c-stage { display: flex; flex-direction: column; gap: 14px; }
+.c-frame { position: relative; width: 240px; height: 240px; transform-origin: left top; }
+.c-img { width: 240px; height: 240px; border-radius: 8px; outline: 1px solid var(--paper-16); outline-offset: -1px; }
+.c-thumb { position: absolute; left: 0; top: calc(100% + 6px); white-space: nowrap; font-family: var(--mono); font-size: 18px; text-transform: uppercase; color: var(--blue-200); }
+.c-chip { position: absolute; left: 0; top: 0; z-index: 5; box-shadow: 0 6px 16px rgba(10,15,44,.35); }
+.c-bottom { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; width: 370px; }
+.c-mini { display: flex; flex-direction: column; gap: 4px; flex: none; }
+.c-mini img { width: 110px; height: 110px; border-radius: 4px; outline: 1px solid var(--paper-16); outline-offset: -1px; }
+.c-mini span { font-family: var(--mono); font-size: 10px; text-transform: uppercase; color: var(--paper-70); }
+.c-stage { gap: 12px; }
