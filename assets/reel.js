@@ -1,6 +1,8 @@
 // Featured carousel on the home page. Each slide is a short animation driven by
 // a clock: elements carry data-at (ms when they show), optional data-off (ms
 // when they hide) and data-steps ("ms:value|ms:value") for values that change.
+// Under reduced motion it still plays; the CSS drops the movement and keeps
+// only the content changes.
 (function () {
   var reel = document.querySelector('.reel');
   if (!reel) return;
@@ -9,7 +11,6 @@
   var tabs = Array.prototype.slice.call(reel.querySelectorAll('.reel-tab'));
   var captions = Array.prototype.slice.call(reel.querySelectorAll('.reel-caption'));
   var stage = reel.querySelector('.reel-stage');
-  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var current = 0, elapsed = 0, last = null;
   var hovering = false, visible = true;
@@ -54,15 +55,14 @@
       t.setAttribute('aria-selected', k === current ? 'true' : 'false');
       t.style.setProperty('--p', k < current ? 1 : 0);
     });
-    render(slides[current], reduced ? Infinity : 0);
-    if (reduced) tabs[current].style.setProperty('--p', 1);
+    render(slides[current], 0);
   }
 
   function tick(now) {
     if (last === null) last = now;
     var dt = now - last;
     last = now;
-    if (!reduced && !hovering && visible && !document.hidden) {
+    if (!hovering && visible && !document.hidden) {
       elapsed += dt;
       var d = duration(current);
       if (elapsed >= d) {
