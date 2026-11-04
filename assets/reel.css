@@ -182,3 +182,18 @@
 .slide [data-off]:not(.on) { display: none; }
 .post-img { outline: 1px solid var(--paper-16); outline-offset: -1px; }
 @media (max-width: 768px) { .sm-hide { display: none !important; } }
+
+/* Slides drawn on a fixed world and moved by a camera (see reel-sentiment.js) */
+.slide-world { padding: 0; }
+.world { position: absolute; left: 0; top: 0; width: 1040px; height: 460px; transform-origin: 0 0; font-size: 13px; }
+.w-col { position: absolute; top: 16px; display: flex; flex-direction: column; gap: 10px; }
+.s-comment { position: relative; overflow: hidden; }
+.s-txt { position: relative; }
+.s-strike { position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: var(--ink-55); transform-origin: left; }
+.s-scan { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(54,82,227,0), rgba(54,82,227,.16), rgba(54,82,227,0)); pointer-events: none; }
+.s-chip { position: absolute; left: 0; top: 0; z-index: 5; box-shadow: 0 6px 16px rgba(10,15,44,.35); }
+.s-toggle { position: relative; }
+.s-toggle .s-opt { position: relative; z-index: 1; background: none !important; }
+.s-sel { position: absolute; top: 2px; bottom: 2px; left: 2px; border-radius: 6px; background: var(--white); box-shadow: 0 1px 2px rgba(10,15,44,.12); }
+.legend > div { border-radius: 6px; padding: 2px 6px; margin: 0 -6px; }
+.slide.leaving .world { opacity: 0; transition: opacity 400ms var(--ease); }

@@ -142,47 +142,47 @@
             <span class="paused-note">Paused</span>
           </div>
 
-          <!-- 2. Sentiment workflow -->
-          <div class="slide" data-duration="10000" data-href="/projects/sentiment-workflow.html">
-            <div class="scene c3">
-              <div class="col">
+          <!-- 2. Sentiment workflow (GSAP timeline in reel-sentiment.js) -->
+          <div class="slide slide-world" data-duration="14500" data-href="/projects/sentiment-workflow.html" data-timeline="sentiment">
+            <div class="world">
+              <div class="w-col" style="left:0;width:380px">
                 <div class="col-label"><span>Comments on a post</span><span>AI tags</span></div>
                 <div class="pane">
                   <div class="post-head"><i></i><div><b>Home appliance brand</b><small>New air purifier · Instagram</small></div></div>
-                  <div class="comment" data-at="300"><span>Finally a quiet one, love it</span><span class="tag pos pop" data-at="900">Positive</span></div>
-                  <div class="comment" data-at="1600"><span>Is it coming to Surabaya?</span><span class="tag neu pop" data-at="2200">Neutral</span></div>
-                  <div class="comment" data-at="2900"><span>Mine stopped working after a week</span><span class="tag neg pop" data-at="3500">Negative</span></div>
-                  <div class="comment" data-at="4200"><span class="struck" data-at="4800">Promo cek bio 🔥🔥🔥</span><span class="tag skip pop" data-at="4800">Spam</span></div>
-                  <div class="comment" data-at="5500"><span>Looks clean in white</span><span class="tag pos pop" data-at="6100">Positive</span></div>
+                  <div class="comment s-comment"><span class="s-txt">Finally a quiet one, love it</span><span class="tag pos">Positive</span><i class="s-scan"></i></div>
+                  <div class="comment s-comment"><span class="s-txt">Is it coming to Surabaya?</span><span class="tag neu">Neutral</span><i class="s-scan"></i></div>
+                  <div class="comment s-comment"><span class="s-txt">Mine stopped working after a week</span><span class="tag neg">Negative</span><i class="s-scan"></i></div>
+                  <div class="comment s-comment"><span class="s-txt">Promo cek bio 🔥🔥🔥<i class="s-strike"></i></span><span class="tag skip">Spam</span><i class="s-scan"></i></div>
+                  <div class="comment s-comment"><span class="s-txt">Looks clean in white</span><span class="tag pos">Positive</span><i class="s-scan"></i></div>
                 </div>
               </div>
-              <div class="col mid side">
+              <div class="w-col" style="left:400px;width:260px">
                 <div class="col-label"><span>Excel</span></div>
                 <div class="pane sheet">
                   <div class="row head"><span></span><span>Comment</span><span>Sentiment</span></div>
-                  <div class="row new" data-at="1200"><span>2</span><span>Finally a quiet one…</span><span>Positive</span></div>
-                  <div class="row new" data-at="2500"><span>3</span><span>Is it coming to…</span><span>Neutral</span></div>
-                  <div class="row new" data-at="3800"><span>4</span><span>Mine stopped…</span><span>Negative</span></div>
-                  <div class="row new" data-at="6400"><span>5</span><span>Looks clean in…</span><span>Positive</span></div>
+                  <div class="row s-row"><span>2</span><span>Finally a quiet one…</span><span class="s-val" data-text="Positive"></span></div>
+                  <div class="row s-row"><span>3</span><span>Is it coming to…</span><span class="s-val" data-text="Neutral"></span></div>
+                  <div class="row s-row"><span>4</span><span>Mine stopped…</span><span class="s-val" data-text="Negative"></span></div>
+                  <div class="row s-row"><span>5</span><span>Looks clean in…</span><span class="s-val" data-text="Positive"></span></div>
                 </div>
               </div>
-              <div class="col">
+              <div class="w-col" style="left:680px;width:360px">
                 <div class="col-label"><span>Report</span></div>
                 <div class="pane">
-                  <div class="toggle"><span class="sel">Week</span><span>Month</span><span>Year</span></div>
-                  <div class="stack">
-                    <i class="pos" data-prop="width" data-steps="0:0|1200:100|2500:50|3800:33|6400:50"></i>
-                    <i class="neu" data-prop="width" data-steps="0:0|2500:50|3800:33|6400:25"></i>
-                    <i class="neg" data-prop="width" data-steps="0:0|3800:34|6400:25"></i>
-                  </div>
+                  <div class="toggle s-toggle"><i class="s-sel"></i><span class="s-opt">Week</span><span class="s-opt">Month</span><span class="s-opt">Year</span></div>
+                  <div class="stack"><i class="s-bar pos"></i><i class="s-bar neu"></i><i class="s-bar neg"></i></div>
                   <div class="legend">
-                    <div><i class="pos"></i>Positive<b data-suffix="%" data-steps="0:0|1200:100|2500:50|3800:33|6400:50"></b></div>
-                    <div><i class="neu"></i>Neutral<b data-suffix="%" data-steps="0:0|2500:50|3800:33|6400:25"></b></div>
-                    <div><i class="neg"></i>Negative<b data-suffix="%" data-steps="0:0|3800:34|6400:25"></b></div>
+                    <div><i class="pos"></i>Positive<b class="s-num" data-k="pos">0%</b></div>
+                    <div><i class="neu"></i>Neutral<b class="s-num" data-k="neu">0%</b></div>
+                    <div><i class="neg"></i>Negative<b class="s-num" data-k="neg">0%</b></div>
                   </div>
                   <div class="note">Spam is left out of the split. Comments here are made up.</div>
                 </div>
               </div>
+              <span class="tag pos s-chip">Positive</span>
+              <span class="tag neu s-chip">Neutral</span>
+              <span class="tag neg s-chip">Negative</span>
+              <span class="tag pos s-chip">Positive</span>
             </div>
             <span class="paused-note">Paused</span>
           </div>
@@ -384,6 +384,8 @@
   </div>
 </footer>
 <script src="/assets/site.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="/assets/reel-sentiment.js"></script>
 <script src="/assets/reel.js"></script>
 </body>
 </html>

@@ -25,7 +25,32 @@
     return el._steps;
   }
 
+  // slides with data-timeline are driven by a GSAP timeline instead
+  function build(slide) {
+    var name = slide.getAttribute('data-timeline');
+    var make = name && window.reelTimelines && window.reelTimelines[name];
+    if (!make) return;
+    if (slide._anim) slide._anim.tl.kill();
+    slide._anim = make(slide);
+  }
+  slides.forEach(build);
+  // rebuild once the web fonts are in, since positions depend on text width
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      slides.forEach(build);
+      if (slides[current]._anim) render(slides[current], elapsed);
+    });
+  }
+  window.addEventListener('resize', function () {
+    if (slides[current]._anim) slides[current]._anim.apply();
+  });
+
   function render(slide, t) {
+    if (slide._anim) {
+      slide._anim.tl.time(Math.min(t, duration(slides.indexOf(slide)) ) / 1000, false);
+      slide._anim.apply();
+      return;
+    }
     slide.querySelectorAll('[data-at]').forEach(function (el) {
       var at = +el.getAttribute('data-at');
       var off = el.hasAttribute('data-off') ? +el.getAttribute('data-off') : Infinity;
@@ -130,7 +155,8 @@
   if (still) {
     reel.classList.add('still');
     show(+still[1] - 1);
-    render(slides[current], +still[2]);
+    elapsed = +still[2];
+    render(slides[current], elapsed);
     return;
   }
 
