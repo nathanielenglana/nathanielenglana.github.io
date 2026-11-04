@@ -32,11 +32,17 @@
       el.classList.toggle('on', t >= at && t < off);
     });
     slide.querySelectorAll('[data-steps]').forEach(function (el) {
-      var val = null;
-      parseSteps(el).forEach(function (s) { if (t >= s.at) val = s.v; });
-      if (val === null) val = '0';
+      // find the current step and the one before it, then ease between them
+      var steps = parseSteps(el), cur = null, prev = 0;
+      steps.forEach(function (s) { if (t >= s.at) { prev = cur ? +cur.v : 0; cur = s; } });
+      var val = 0;
+      if (cur) {
+        var k = Math.min(1, (t - cur.at) / 700);
+        k = 1 - Math.pow(1 - k, 3);
+        val = prev + (+cur.v - prev) * k;
+      }
       if (el.getAttribute('data-prop') === 'width') el.style.width = val + '%';
-      else el.textContent = val + (el.getAttribute('data-suffix') || '');
+      else el.textContent = Math.round(val) + (el.getAttribute('data-suffix') || '');
     });
   }
 
@@ -46,6 +52,7 @@
     current = (i + slides.length) % slides.length;
     elapsed = 0;
     slides.forEach(function (s, k) {
+      s.classList.remove('leaving');
       s.classList.toggle('active', k === current);
       s.setAttribute('aria-hidden', k === current ? 'false' : 'true');
     });
@@ -69,6 +76,8 @@
         show(current + 1);
       } else {
         render(slides[current], elapsed);
+        // fade the content out just before the next slide comes in
+        slides[current].classList.toggle('leaving', elapsed > d - 450);
         tabs[current].style.setProperty('--p', elapsed / d);
       }
     }
@@ -77,6 +86,23 @@
 
   tabs.forEach(function (t, k) {
     t.addEventListener('click', function () { show(k); });
+    t.addEventListener('keydown', function (e) {
+      var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+      show(current + step);
+      tabs[current].focus();
+    });
+  });
+
+  // swipe between slides on touch screens
+  var x0 = null, swiped = false;
+  stage.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; swiped = false; }, { passive: true });
+  stage.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    x0 = null;
+    if (Math.abs(dx) > 40) { swiped = true; show(current + (dx < 0 ? 1 : -1)); }
   });
 
   // pause while the pointer is on the animation, so it can be read
@@ -85,6 +111,7 @@
 
   // clicking the animation opens that project
   stage.addEventListener('click', function (e) {
+    if (swiped) { swiped = false; return; }
     if (e.target.closest('a')) return;
     var link = slides[current].getAttribute('data-href');
     if (!link) return;
