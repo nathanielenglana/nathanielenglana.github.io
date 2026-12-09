@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two video ads built in code | Nathaniel Englana</title>
+<meta name="description" content="Two 9:16 video ads for SkillWhimsy, researched, scripted and rendered in Claude Code with free and open-source tools: HyperFrames, Chatterbox, Whisper and CC0 music.">
+<link rel="canonical" href="https://nathanielenglana.github.io/projects/ai-video-ads.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  .ads { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-lg); }
+  .ads figure { margin: 0; }
+  .ads video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 12px; background: #FBF4EE; border: 1px solid var(--ink-08); }
+  .script { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .script th, .script td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--ink-08); }
+  .script th { font: 500 12px/1.4 var(--mono); color: var(--ink-55); text-transform: uppercase; letter-spacing: .04em; }
+  .script td:first-child { font-family: var(--mono); color: var(--ink-55); white-space: nowrap; }
+  .edit { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-md); margin-bottom: var(--sp-md); }
+  .edit div { padding: var(--sp-md); border-radius: 8px; background: #fff; border: 1px solid var(--ink-08); }
+  .edit .mono { display: block; margin-bottom: 6px; }
+  .edit s { color: var(--ink-55); }
+  @media (max-width: 720px) { .edit { grid-template-columns: 1fr; } .script { font-size: 14px; } }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-78073NRQ32"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-78073NRQ32');
+</script>
+</head>
+<body data-project="ai-video-ads">
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Nathaniel Englana</a>
+    <nav>
+      <a href="/#work">Work</a>
+      <a href="/#experience">Experience</a>
+      <a href="/#tracking">Tracking</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <a class="btn primary sm" href="/assets/Nathaniel-Englana-Resume.pdf" data-event="resume_download" data-label="header">Resume</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap split">
+      <div class="hero-copy">
+        <span class="mono">SkillWhimsy · Dec 2026</span>
+        <h1>Two video ads, built in code</h1>
+        <p class="lead">SkillWhimsy teaches DIY and other skills in short online lessons. I made two Reels ads for its DIY course, about 33 seconds each: I did the research, wrote the scripts, set the visual rules and built both videos in Claude Code. No video editor, no paid voice or stock library, no camera.</p>
+        <p class="muted">Both are first versions. They haven't run as paid ads yet, and a second version is planned.</p>
+      </div>
+      <div class="ads">
+        <figure>
+          <video controls playsinline preload="none" poster="/assets/video/diy-ad-A-start-from-zero.jpg" data-label="ad A">
+            <source src="/assets/video/diy-ad-A-start-from-zero.mp4" type="video/mp4">
+          </video>
+          <figcaption class="mono">Ad A · Start from zero</figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline preload="none" poster="/assets/video/diy-ad-B-3-things.jpg" data-label="ad B">
+            <source src="/assets/video/diy-ad-B-3-things.mp4" type="video/mp4">
+          </video>
+          <figcaption class="mono">Ad B · 3 things I wish I'd known</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="mono">01 / Research</span>
+        <h2>What makes a beginner stop scrolling</h2>
+        <p>Before writing anything I looked at what DIY audiences already share. I searched Facebook and Instagram for beginner DIY videos, read long-running course ads in the Meta Ad Library, and looked for surveys on why people don't start.</p>
+      </div>
+      <div class="grid-2" style="margin-bottom:16px">
+        <div class="card">
+          <h3>Two formats kept winning</h3>
+          <p>"If I were starting from zero, here's what I'd do", a numbered roadmap. And "tips I wish I knew sooner", one quick fix per tip with big text over close-ups. The second kind had videos with tens of thousands of shares.</p>
+        </div>
+        <div class="card">
+          <h3>The real barrier is fear</h3>
+          <p>A 2024 <a href="https://dotdashmeredith.mediaroom.com/2024-05-21-NAILING-IT-OR-FAILING-IT-NEW-STUDY-REVEALS-70-OF-DIY-ERS-HAVE-AVOIDED-PROJECTS-OVER-FOMU,-FEAR-OF-MESSING-UP" target="_blank" rel="noopener">Dotdash Meredith survey</a> found over 70% of people have avoided a DIY project for fear of messing it up. So the promise had to be small steps in a clear order, with no workshop needed.</p>
+        </div>
+      </div>
+      <p class="muted">That gave me one ad per format. Ad A is the roadmap. Ad B is the tips video, and it ends by showing the tips are part of a longer path.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="mono">02 / Copywriting</span>
+        <h2>Every line had to be true on the landing page</h2>
+        <p>The ads send people to the DIY topics page, so the script follows it. Ad A's five steps are the real names of the first five Level 1 topics, in the same order. Each of ad B's three tips is taught in a live lesson, and I checked each one against the course before writing it.</p>
+      </div>
+      <div class="split" style="align-items:start">
+        <div>
+          <h3 style="margin:0 0 12px">Ad A script</h3>
+          <table class="script">
+            <tr><th>Time</th><th>Voice</th></tr>
+            <tr><td>0:00</td><td>Where do you even start with DIY?</td></tr>
+            <tr><td>0:03</td><td>Skip the big workshop. Start in the right order.</td></tr>
+            <tr><td>0:06</td><td>Step one: a few hand tools, and how to work safely. Step two: measure and mark it right. Step three: the right screws, plugs and filler. Step four: your first fixes. A hole in the wall, a sticking door, a blocked sink. Step five: paint a room.</td></tr>
+            <tr><td>0:23</td><td>You practise each step in a short lesson, before the next one.</td></tr>
+            <tr><td>0:27</td><td>Start with step one, for free.</td></tr>
+          </table>
+        </div>
+        <ul class="plain">
+          <li>Both hooks are a question in the viewer's own words, on screen from the very first frame. The first frame doubles as the thumbnail.</li>
+          <li>Ad B's tips are concrete: measure every piece from the original board, cut on the waste side because the blade takes 1 to 3 mm, check your marks with a level before you drill.</li>
+          <li>"I wish I'd known" is a narrator speaking in a format people know. It is never presented as a customer review, and neither ad uses invented proof or numbers.</li>
+          <li>Captions burn in every word, because most people watch Reels with the sound off.</li>
+          <li>The Meta headline and primary text repeat the video's promise, for example "New to DIY? Start here".</li>
+        </ul>
+      </div>
+
+      <h3 style="margin:48px 0 12px">Editing with a second pass</h3>
+      <p>I ran two Claude Code skills over the copy. One catches phrasing that sounds machine-written, the other checks ads against direct-response rules and Reels layout. Both ran on the finished scripts, and I rewrote the lines they flagged.</p>
+      <div class="edit">
+        <div><span class="mono">Before</span><s>You don't need a workshop. You need the right order.</s></div>
+        <div><span class="mono">After</span>Skip the big workshop. Start in the right order.</div>
+      </div>
+      <div class="edit">
+        <div><span class="mono">Before</span><s>Short lessons, one step at a time. Free to start.</s></div>
+        <div><span class="mono">After</span>Level one starts with tools and measuring, and it's free to start.</div>
+      </div>
+      <p class="muted">The first fix drops a "not this, but that" line. The second swaps a line that could sell any app for one that says what you actually learn first.</p>
+    </div>
+  </section>
+
+  <section class="tint">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="mono">03 / Design system</span>
+        <h2>A written spec for every frame</h2>
+        <p>Before any animation I wrote a spec with the colours, type, motion, safe zones and a list of banned moves. Claude Code built from that spec, and I checked frames against it at set timestamps.</p>
+      </div>
+      <div class="swatches" aria-label="Ad colours" style="margin-bottom:24px">
+        <div class="swatch"><i style="background:#FBF4EE"></i>cream ground</div>
+        <div class="swatch"><i style="background:#090F32"></i>ink</div>
+        <div class="swatch"><i style="background:#FF733B"></i>orange accent</div>
+        <div class="swatch"><i style="background:#FFCE4C"></i>yellow</div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Colour</h3>
+          <p>The colours come from SkillWhimsy's own website, so the ad and the page it opens look like one brand. Every word is ink. Orange marks one thing per shot (the word "DIY", the step number, the answer). Yellow appears only twice: behind the app scene and on the end button.</p>
+        </div>
+        <div class="card">
+          <h3>Type</h3>
+          <p>Fraunces for titles at 150 px and step numbers at 300 px, so they read on a phone at a glance. Gordita, the site's body font, for captions at 54 px. Each title word lands with a short blur-in, then the title stays still.</p>
+        </div>
+        <div class="card">
+          <h3>Stickers</h3>
+          <p>Every object (hammer, tape measure, toolbox, door) is a flat illustration with a white die-cut outline and a light offset shadow. I generated them in ChatGPT, and one look carries across both ads.</p>
+        </div>
+        <div class="card">
+          <h3>Motion</h3>
+          <p>Elements come in fast and settle. Stickers land on a spring, the camera moves between scenes and pushes in slowly within each one. Every timing comes from the voice track, so a step appears as its line is spoken.</p>
+        </div>
+        <div class="card">
+          <h3>Safe zones</h3>
+          <p>Reels covers the top, the bottom and the right edge with its own buttons. Visuals stay in a band near the top, captions sit in a solid band below it, and all text stays clear of the like and share buttons.</p>
+        </div>
+        <div class="card">
+          <h3>Banned</h3>
+          <p>Dark empty backgrounds, small objects floating in the middle, everything centred, every element fading up, icons in circles, five things on screen at once, and titles that keep moving after they land.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="mono">04 / Watch time</span>
+        <h2>Small things that keep people watching</h2>
+        <p>After the first cut I looked at popular animated explainer shorts and learning-app ads to see what holds attention, then added the pieces that fit.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Karaoke captions</h3>
+          <p>The word being spoken turns orange, so the eye follows the voice even with the sound off.</p>
+        </div>
+        <div class="card">
+          <h3>A pause-and-guess moment</h3>
+          <p>Ad A shows a real question from the course on a phone, with a 3-2-1 countdown before the answer is tapped. A red ring flashes around "2 mm", the number that matters.</p>
+        </div>
+        <div class="card">
+          <h3>Sound on every landing</h3>
+          <p>A soft pop or click when a sticker lands, a whoosh on camera moves, and light music under the voice.</p>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:16px">I also tried a progress bar and a logo badge on screen the whole time. They made the frame busier and didn't help, so I cut both.</p>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="mono">05 / How I made them for free</span>
+        <h2>Free and open-source tools, run on my own laptop</h2>
+        <p>Every tool in the video pipeline is free or open source. I didn't pay for anything beyond the AI subscriptions I already had.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="mono">01 · Script to scenes</span>
+          <h3>Claude Code + HyperFrames</h3>
+          <p>Each ad is a web page: HTML for the layout, GSAP for the animation. HyperFrames, an open-source tool, renders that page frame by frame into a 1080 × 1920 MP4. Claude Code wrote the build script from my spec, and I reviewed snapshots and asked for changes.</p>
+        </div>
+        <div class="card">
+          <span class="mono">02 · Voice</span>
+          <h3>Chatterbox</h3>
+          <p>An open-source text-to-speech model, running on my own GPU. The voice is based on a synthetic sample, so no real person's voice was copied. I generated each line separately, picked the best take and sped it up slightly.</p>
+        </div>
+        <div class="card">
+          <span class="mono">03 · Captions</span>
+          <h3>Whisper</h3>
+          <p>Whisper, an open-source speech model, listens to the finished voice and returns the time of every word. That drives the karaoke captions and the scene timing, and it confirms the voice says exactly what the script says.</p>
+        </div>
+        <div class="card">
+          <span class="mono">04 · Music</span>
+          <h3>CC0 tracks</h3>
+          <p>I shortlisted five public-domain tracks from Freesound and picked one. CC0 means no fee and no credit needed.</p>
+        </div>
+        <div class="card">
+          <span class="mono">05 · Sound effects</span>
+          <h3>Pixabay library</h3>
+          <p>The pops, clicks and whooshes come with HyperFrames, under a licence that allows commercial use.</p>
+        </div>
+        <div class="card">
+          <span class="mono">06 · Illustrations</span>
+          <h3>ChatGPT</h3>
+          <p>The sticker objects were generated in ChatGPT, all from one style prompt so they match.</p>
+        </div>
+      </div>
+      <p style="margin-top:24px">Since the whole video is code, a change is quick. If a line of copy changes, I regenerate one voice line and rebuild, and the captions and timings follow by themselves.</p>
+    </div>
+  </section>
+
+  <section class="tint">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="mono">06 / Next</span>
+        <h2>What I'd test and change</h2>
+      </div>
+      <ul class="plain">
+        <li>Run both ads to the same audience. My guess is that B gets more people past the first three seconds, because a concrete problem like uneven shelves stops more thumbs, while A brings more sign-ups, because the topics page repeats its exact order.</li>
+        <li>Put more of the course itself into the video. People trust a new platform more when they've already learned something from it.</li>
+        <li>Make a 4:5 cut for the feed, with the text moved inside the crop.</li>
+      </ul>
+      <a class="back" href="/#work">Back to all work</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="mono">Vincentius Nathaniel Englana · 2026</span>
+    <span><a href="mailto:nathanielenglana@gmail.com" data-event="contact_click" data-label="email footer">Email</a><a href="https://www.linkedin.com/in/nathaniel-englana-5242931b9" target="_blank" rel="noopener" data-event="contact_click" data-label="linkedin footer">LinkedIn</a></span>
+  </div>
+</footer>
+<script>
+  document.querySelectorAll('video[data-label]').forEach(function (v) {
+    v.addEventListener('play', function () {
+      if (window.gtag) gtag('event', 'video_play', { label: v.dataset.label });
+    }, { once: true });
+  });
+</script>
+<script src="/assets/site.js"></script>
+</body>
+</html>
