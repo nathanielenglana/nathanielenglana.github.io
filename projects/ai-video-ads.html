@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Video ads built in code | Nathaniel Englana</title>
-<meta name="description" content="Vertical video ads for an English speaking app and a DIY course, researched, scripted and rendered in Claude Code with free and open-source tools.">
+<title>AI videos, carousel and design system | Nathaniel Englana</title>
+<meta name="description" content="AI-made vertical videos, a carousel and the design system behind them for Speakrunway, an AI speaking tutor. Researched, scripted and built with Claude Code.">
 <link rel="canonical" href="https://nathanielenglana.github.io/projects/ai-video-ads.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,6 +22,11 @@
   .edit div { padding: var(--sp-md); border-radius: 8px; background: #fff; border: 1px solid var(--ink-08); }
   .edit .mono { display: block; margin-bottom: 6px; }
   .edit s { color: var(--ink-55); }
+  .slides { display: flex; gap: var(--sp-md); margin: 0; padding: 0 0 var(--sp-md); list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .slides li { flex: 0 0 min(320px, 78vw); scroll-snap-align: start; }
+  .slides img { width: 100%; border-radius: 8px; border: 1px solid var(--ink-08); }
+  .board { width: 100%; border-radius: 12px; border: 1px solid var(--ink-08); }
+  section[id] { scroll-margin-top: 64px; }
   @media (max-width: 720px) { .edit { grid-template-columns: 1fr; } .script { font-size: 14px; } }
 </style>
 <!-- Google tag (gtag.js) -->
@@ -51,51 +56,143 @@
   <section class="hero">
     <div class="wrap split">
       <div class="hero-copy">
-        <span class="mono">Video ads · Dec 2026</span>
-        <h1>Video ads, built in code</h1>
-        <p class="lead">My two newest ads are for Speakrunway, an app where you practise work English out loud with an AI tutor. One is a quiz, the other is a short skit about office jargon. I did the research, wrote the scripts and built both in Claude Code, without a camera or a video editor.</p>
-        <p class="muted">Below them are two earlier samples for a DIY course, with the full process from research to render.</p>
+        <span class="mono">Video, carousel, design system · Dec 2026</span>
+        <h1>AI-made videos and a carousel, from one design system</h1>
+        <p class="lead">I made these for Speakrunway, an app where you practise speaking out loud with an AI tutor. There are three video ads, an explainer and an eight-slide carousel. I did the research, wrote the scripts and built everything with Claude Code, without a camera or a video editor.</p>
+        <p class="muted">Further down are two earlier samples for a DIY course, with the full process from research to render.</p>
+        <div class="actions"><a class="btn" href="#carousel">See the carousel</a><a class="btn" href="#system">See the design system</a></div>
       </div>
       <div class="ads">
+        <figure>
+          <video controls playsinline preload="none" poster="/assets/video/speakrunway-interview.jpg" data-label="speakrunway interview">
+            <source src="/assets/video/speakrunway-interview.mp4" type="video/mp4">
+          </video>
+          <figcaption class="mono">Job interview ad, 52 s</figcaption>
+        </figure>
         <figure>
           <video controls playsinline preload="none" poster="/assets/video/speakrunway-quiz.jpg" data-label="speakrunway quiz">
             <source src="/assets/video/speakrunway-quiz.mp4" type="video/mp4">
           </video>
-          <figcaption class="mono">Speakrunway · Quiz, 61 s</figcaption>
-        </figure>
-        <figure>
-          <video controls playsinline preload="none" poster="/assets/video/speakrunway-corporate.jpg" data-label="speakrunway corporate">
-            <source src="/assets/video/speakrunway-corporate.mp4" type="video/mp4">
-          </video>
-          <figcaption class="mono">Speakrunway · Corporate English, 52 s</figcaption>
+          <figcaption class="mono">Quiz ad, 44 s</figcaption>
         </figure>
       </div>
     </div>
   </section>
 
   <section>
+    <div class="wrap split">
+      <div class="ads">
+        <figure>
+          <video controls playsinline preload="none" poster="/assets/video/speakrunway-explainer.jpg" data-label="speakrunway explainer">
+            <source src="/assets/video/speakrunway-explainer.mp4" type="video/mp4">
+          </video>
+          <figcaption class="mono">Explainer, 79 s</figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline preload="none" poster="/assets/video/speakrunway-corporate.jpg" data-label="speakrunway corporate">
+            <source src="/assets/video/speakrunway-corporate.mp4" type="video/mp4">
+          </video>
+          <figcaption class="mono">Office skit ad, 40 s</figcaption>
+        </figure>
+      </div>
+      <div class="hero-copy">
+        <span class="mono">Four videos</span>
+        <h2>Each one starts from a moment people know</h2>
+        <p class="muted" style="margin:0">Your mind goes blank in an interview. Your manager says "let's park that for now". You follow every word of a video, then can't answer a question. Each video opens on that moment and ends with the app helping you say it better.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint">
     <div class="wrap">
       <div class="section-head">
-        <span class="mono">Speakrunway</span>
-        <h2>One problem, two formats</h2>
-        <p>Both ads speak to people whose English is correct but doesn't sound natural at work. Each one ends with the app doing its job: you say a plain sentence, the tutor offers a better one, and you say it again.</p>
+        <span class="mono">How each video works</span>
+        <h2>Different formats, same problem</h2>
       </div>
       <div class="grid-2">
         <div class="card">
+          <h3>The job interview</h3>
+          <p>I checked what English learners watch, and several "Tell me about yourself" videos had over 20 million views. So the ad teaches a real answer first, in three steps: present, past, future. Then the tutor plays the interviewer and you say it out loud.</p>
+        </div>
+        <div class="card">
           <h3>The quiz</h3>
-          <p>Three questions, from easy to hard. Each has a 3-2-1 countdown, so you pick an answer before the reveal. The wrong options are near misses, like "Let's kick the start", so it feels like a real test.</p>
+          <p>Three questions about sounding natural at work. The wrong options are near misses, like "I'm a bit tied right now", so it feels like a real test. The last question has no answer on screen. You comment A, B or C.</p>
         </div>
         <div class="card">
-          <h3>The skit</h3>
-          <p>Before writing it I checked which work English videos people watch. One parody of corporate talk had 21 million views on YouTube. So this ad puts you in a weekly meeting and translates what your manager says. "Let's park that for now" becomes "Maybe later. Maybe never."</p>
+          <h3>The office skit</h3>
+          <p>One parody of corporate talk had 21 million views on YouTube. This ad puts you in a weekly meeting and translates what your manager says. "Let's park that for now" becomes "Maybe later. Maybe never."</p>
         </div>
         <div class="card">
-          <h3>Taken from the real app</h3>
-          <p>The manager's lines come from Speakrunway's own phrase list. The app scene uses the wording I saw on screen when I tried it.</p>
+          <h3>The explainer</h3>
+          <p>This one was made for organic social. It explains why you can understand a language and still go blank when you speak, then gives you an exercise to try. The studies behind it are named on screen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="carousel">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="mono">Carousel · 8 slides, 4:5</span>
+        <h2>You understand English. Why can't you speak it?</h2>
+        <p>The cover asks a question learners ask themselves. Slides 2 to 4 give the reasons, 5 to 7 explain how to practise, and the app only comes in on the last slide. It was produced for organic social and hasn't been posted.</p>
+      </div>
+      <ul class="slides" tabindex="0" aria-label="Speakrunway carousel, eight slides">
+        <li><img src="/assets/carousel/speakrunway-carousel-1.jpg" alt="Slide 1. You understand English. Why can't you speak it? 3 reasons, and what to do about them." width="864" height="1080" loading="lazy"></li>
+        <li><img src="/assets/carousel/speakrunway-carousel-2.jpg" alt="Slide 2. Reason 1: recognising a word is easier than finding it, with a quick test about the word postpone." width="864" height="1080" loading="lazy"></li>
+        <li><img src="/assets/carousel/speakrunway-carousel-3.jpg" alt="Slide 3. Reason 2: you practise listening, so you get better at listening." width="864" height="1080" loading="lazy"></li>
+        <li><img src="/assets/carousel/speakrunway-carousel-4.jpg" alt="Slide 4. Reason 3: nerves. If you freeze, you're far from the only one." width="864" height="1080" loading="lazy"></li>
+        <li><img src="/assets/carousel/speakrunway-carousel-5.jpg" alt="Slide 5. Why speaking practice matters: a listening group compared with a speaking group." width="864" height="1080" loading="lazy"></li>
+        <li><img src="/assets/carousel/speakrunway-carousel-6.jpg" alt="Slide 6. How to practise: try first, then check." width="864" height="1080" loading="lazy"></li>
+        <li><img src="/assets/carousel/speakrunway-carousel-7.jpg" alt="Slide 7. Your 5-minute routine, in four steps." width="864" height="1080" loading="lazy"></li>
+        <li><img src="/assets/carousel/speakrunway-carousel-8.jpg" alt="Slide 8. Save this for your next practice. Free to start, speakrunway.com." width="864" height="1080" loading="lazy"></li>
+      </ul>
+      <p class="mono" style="margin-top:12px">Swipe or scroll sideways</p>
+      <div class="grid-2" style="margin-top:24px">
+        <div class="card">
+          <h3>Sources on the slide</h3>
+          <p>Every study is named at the bottom of its slide, along with its limits. The slide on nerves says "A link, not proof of cause". The routine is marked as our own.</p>
         </div>
         <div class="card">
-          <h3>The brand in every scene</h3>
-          <p>Both ads use the brand's fonts and colours, and the logo stays on screen from the first second. The runway from the logo became the moving background.</p>
+          <h3>Built from a script</h3>
+          <p>One short script holds the colours, the text styles and the slide layout. Change a colour or a line of copy there, run it again, and all eight slides update.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint" id="system">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="mono">Speakrunway design system</span>
+        <h2>The rules behind the videos and the carousel</h2>
+        <p>The fonts, the logo and the main colours are the brand's own. I turned them into a small set of rules that Claude Code could follow, so a new video or slide starts out looking like the last one.</p>
+      </div>
+      <img class="board" src="/assets/carousel/speakrunway-design-system.jpg" alt="Speakrunway design board: six colours (cream, ink, orange, deep orange, yellow, peach), Recoleta for headlines, Gordita for everything else, and the tags, card and button." width="1600" height="900" loading="lazy">
+      <div class="grid-2" style="margin-top:24px">
+        <div class="card">
+          <h3>Colour has a job</h3>
+          <p>Cream is the background and dark ink is for text. Yellow marks things to do, like a quick test or a button. Bright orange is too light to read as small text on cream, so orange words use a deeper shade.</p>
+        </div>
+        <div class="card">
+          <h3>Two typefaces</h3>
+          <p>Recoleta Light is for headlines, set large. Gordita does everything else. A peach highlighter stroke marks the words that matter most in a headline.</p>
+        </div>
+        <div class="card">
+          <h3>A few reusable parts</h3>
+          <p>There's a square tag, a white card with an ink outline and a hard offset shadow, a chat bubble and a yellow button. The videos and the carousel share them.</p>
+        </div>
+        <div class="card">
+          <h3>Motion</h3>
+          <p>Scenes slide in from the right and settle fast. Timings come from the voice track, and in the captions the word being spoken turns orange. The runway from the logo is the moving background in the ads.</p>
+        </div>
+        <div class="card">
+          <h3>Layout for phones</h3>
+          <p>In the videos, the main content stays in the upper part of the frame, clear of the Reels buttons and caption. On the carousel, the logo, slide number, source and swipe arrow never move.</p>
+        </div>
+        <div class="card">
+          <h3>True to the app</h3>
+          <p>The tutor's line, "A more natural way to say that", is the wording I saw in the real app. The conversations in the videos are written examples.</p>
         </div>
       </div>
     </div>
@@ -190,7 +287,7 @@
   <section class="tint">
     <div class="wrap">
       <div class="section-head">
-        <span class="mono">03 / Design system</span>
+        <span class="mono">03 / Design spec</span>
         <h2>A written spec for every frame</h2>
         <p>Before any animation I wrote a spec with the colours, type, motion, safe zones and a list of banned moves. Claude Code built from that spec, and I checked frames against it at set timestamps.</p>
       </div>
